@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+<style>
+  body { font-family: sans-serif; text-align: center; margin-top: 50px; overflow: hidden; }
+  h1 { font-size: 36px; }
+  p { font-size: 24px; }
+  button {
+    font-size: 24px;
+    margin: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hey 👀</h1>
+<p>I have a very important question...</p>
+<p>Do you love me?</p>
+
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 😭</button>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+
+  let yesSize = 24; // YES button initial size
+  let noSize = 24;  // NO button initial size
+  let emojis = ['❤️','😍','🥰','💖','😘','💘','💝']; // YES button emoji pool
+
+  function getRandomEmoji() {
+    return emojis[Math.floor(Math.random() * emojis.length)];
+  }
+
+  yesBtn.addEventListener('click', () => {
+    alert("Yay! I knew it ❤️ You’re amazing!");
+  });
+
+  noBtn.addEventListener('mouseover', () => {
+    // YES button grows and changes emoji
+    yesSize += 5;
+    yesBtn.style.fontSize = yesSize + 'px';
+    yesBtn.textContent = "YES " + getRandomEmoji();
+
+    // NO button shrinks
+    noSize -= 2;
+    if(noSize < 10) noSize = 10; // minimum size
+    noBtn.style.fontSize = noSize + 'px';
+
+    // NO button jumps randomly
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  });
+
+  noBtn.addEventListener('click', () => {
+    alert("Nooo 😭 You can’t resist the YES button!");
+  });
+</script>
+
+</body>
+</html>
